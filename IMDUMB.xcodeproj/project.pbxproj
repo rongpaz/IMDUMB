@@ -6,12 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		84898EBD2F09FBCF00AF6767 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EBC2F09FBCF00AF6767 /* Alamofire */; };
+		84898EBF2F09FBCF00AF6767 /* AlamofireDynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */; };
+		84898EC22F09FDB300AF6767 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EC12F09FDB300AF6767 /* FirebaseCore */; };
+		84898EC42F09FDB300AF6767 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		84898EA32F09F8F000AF6767 /* IMDUMB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IMDUMB.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		84898EB52F09F8F200AF6767 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */ = {
+		84898EF72F0A003F00AF6767 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -21,10 +28,10 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		84898EA52F09F8F000AF6767 /* IMDUMB */ = {
+		84898EF02F0A003F00AF6767 /* IMDUMB */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				84898EB52F09F8F200AF6767 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */,
+				84898EF72F0A003F00AF6767 /* Exceptions for "IMDUMB" folder in "IMDUMB" target */,
 			);
 			path = IMDUMB;
 			sourceTree = "<group>";
@@ -36,6 +43,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				84898EBD2F09FBCF00AF6767 /* Alamofire in Frameworks */,
+				84898EC22F09FDB300AF6767 /* FirebaseCore in Frameworks */,
+				84898EBF2F09FBCF00AF6767 /* AlamofireDynamic in Frameworks */,
+				84898EC42F09FDB300AF6767 /* FirebaseRemoteConfig in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -45,7 +56,7 @@
 		84898E9A2F09F8EF00AF6767 = {
 			isa = PBXGroup;
 			children = (
-				84898EA52F09F8F000AF6767 /* IMDUMB */,
+				84898EF02F0A003F00AF6767 /* IMDUMB */,
 				84898EA42F09F8F000AF6767 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,10 +85,14 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				84898EA52F09F8F000AF6767 /* IMDUMB */,
+				84898EF02F0A003F00AF6767 /* IMDUMB */,
 			);
 			name = IMDUMB;
 			packageProductDependencies = (
+				84898EBC2F09FBCF00AF6767 /* Alamofire */,
+				84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */,
+				84898EC12F09FDB300AF6767 /* FirebaseCore */,
+				84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */,
 			);
 			productName = IMDUMB;
 			productReference = 84898EA32F09F8F000AF6767 /* IMDUMB.app */;
@@ -107,6 +122,10 @@
 			);
 			mainGroup = 84898E9A2F09F8EF00AF6767;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 84898EA42F09F8F000AF6767 /* Products */;
 			projectDirPath = "";
@@ -345,6 +364,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.11.0;
+			};
+		};
+		84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.7.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		84898EBC2F09FBCF00AF6767 /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = AlamofireDynamic;
+		};
+		84898EC12F09FDB300AF6767 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 84898E9B2F09F8F000AF6767 /* Project object */;
 }
