@@ -38,7 +38,13 @@ extension SplashViewController: SplashView {
 
     func navigateToHome() {
         // Luego aquí navegamos a Categorías
-        print("Navigate to Categories")
+        let categoriesVC = CategoriesViewController(
+            nibName: "CategoriesViewController",
+            bundle: nil
+        )
+
+        categoriesVC.modalPresentationStyle = .fullScreen
+        present(categoriesVC, animated: true)
     }
 
     func showError(_ message: String) {
