@@ -61,7 +61,7 @@ IMDUMB/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/IMDUMB.git
+git clone https://github.com/rongpaz/IMDUMB.git
 cd IMDUMB
 ```
 
@@ -155,8 +155,10 @@ https://api.themoviedb.org/3
   - `GET /movie/{movie_id}/credits`
 
 ## 📸 Capturas de Pantalla
+<img width="1320" height="2868" alt="Simulator Screenshot - iPhone 17 Pro Max - 2026-01-05 at 14 04 53" src="https://github.com/user-attachments/assets/1ff844a8-2a4a-4b9a-b452-c41b86ae66a8" />
+<img width="1320" height="2868" alt="Simulator Screenshot - iPhone 17 Pro Max - 2026-01-05 at 14 05 00" src="https://github.com/user-attachments/assets/593a9c40-7a6b-4e06-9a66-9f63d1107fbb" />
+<img width="1320" height="2868" alt="Simulator Screenshot - iPhone 17 Pro Max - 2026-01-05 at 14 05 22" src="https://github.com/user-attachments/assets/63e78522-62b3-4ffa-aada-0b1d90c1a927" />
 
-_(Agregar capturas cuando las pantallas estén implementadas)_
 
 ## 🧪 Testing
 
