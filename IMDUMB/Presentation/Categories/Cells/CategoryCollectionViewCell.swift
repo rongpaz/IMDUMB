@@ -7,13 +7,21 @@
 
 import UIKit
 
+protocol CategoryCollectionViewCellDelegate: AnyObject {
+    func categoryCell(
+        _ cell: CategoryCollectionViewCell,
+        didSelect movie: Movie
+    )
+}
+
 final class CategoryCollectionViewCell: UICollectionViewCell {
 
     @IBOutlet private weak var titleLabel: UILabel!
     @IBOutlet var tableView: UITableView!
     
-    private var movies: [Movie] = []
+    weak var delegate: CategoryCollectionViewCellDelegate?
 
+    private var movies: [Movie] = []
 
     override func awakeFromNib() {
         super.awakeFromNib()
@@ -28,12 +36,17 @@ final class CategoryCollectionViewCell: UICollectionViewCell {
         tableView.estimatedRowHeight = 60
         tableView.tableFooterView = UIView()
 
-        tableView.register(
-            UITableViewCell.self,
-            forCellReuseIdentifier: "MovieCell"
+        let nib = UINib(
+            nibName: "MovieTableViewCell",
+            bundle: nil
         )
-    }
 
+        tableView.register(
+            nib,
+            forCellReuseIdentifier: "MovieTableViewCell"
+        )
+
+    }
 
     func configure(with category: MovieCategory) {
         titleLabel.text = category.title
@@ -44,7 +57,10 @@ final class CategoryCollectionViewCell: UICollectionViewCell {
 
 extension CategoryCollectionViewCell: UITableViewDataSource, UITableViewDelegate {
 
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+    func tableView(
+        _ tableView: UITableView,
+        numberOfRowsInSection section: Int
+    ) -> Int {
         movies.count
     }
 
@@ -54,15 +70,21 @@ extension CategoryCollectionViewCell: UITableViewDataSource, UITableViewDelegate
     ) -> UITableViewCell {
 
         let cell = tableView.dequeueReusableCell(
-            withIdentifier: "MovieCell",
+            withIdentifier: "MovieTableViewCell",
             for: indexPath
-        )
+        ) as! MovieTableViewCell
 
-        let movie = movies[indexPath.row]
-        cell.textLabel?.numberOfLines = 2
-        cell.textLabel?.text = movie.title
-        cell.detailTextLabel?.text = "⭐️ \(movie.voteAverage)"
-
+        cell.configure(with: movies[indexPath.row])
         return cell
     }
+
+    func tableView(
+        _ tableView: UITableView,
+        didSelectRowAt indexPath: IndexPath
+    ) {
+        let movie = movies[indexPath.row]
+        print(movie )
+        delegate?.categoryCell(self, didSelect: movie)
+    }
 }
+

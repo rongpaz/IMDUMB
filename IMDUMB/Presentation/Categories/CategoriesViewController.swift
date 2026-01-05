@@ -47,12 +47,34 @@ final class CategoriesViewController: UIViewController {
     }
     
     private func setupPresenter() {
-       let repository = CategoriesRepositoryMock()
-       let useCase = GetCategoriesUseCase(repository: repository)
-       presenter = CategoriesPresenter(view: self, useCase: useCase)
-   }
+        let mockRepo = CategoriesRepositoryMock()
+        let movieRepo = MovieRepositoryImpl()
 
-   
+        let facade = CategoriesRepositoryFacade(
+            mockRepository: mockRepo,
+            movieRepository: movieRepo
+        )
+
+        let useCase = GetCategoriesUseCase(repository: facade)
+        presenter = CategoriesPresenter(view: self, useCase: useCase)
+    }
+    
+    private func navigateToMovieDetail(movieId: Int) {
+        let vc = MovieDetailViewController(movieId: movieId)
+        navigationController?.pushViewController(vc, animated: true)
+    }
+
+}
+
+extension CategoriesViewController: CategoryCollectionViewCellDelegate {
+
+    func categoryCell(
+        _ cell: CategoryCollectionViewCell,
+        didSelect movie: Movie
+    ) {
+        print("TAP EN:", movie.title)
+        navigateToMovieDetail(movieId: movie.id)
+    }
 }
     
 extension CategoriesViewController: UICollectionViewDataSource {
@@ -77,6 +99,8 @@ extension CategoriesViewController: UICollectionViewDataSource {
         let category = categories[indexPath.item]
         cell.configure(with: category)
 
+        cell.delegate = self
+        
         return cell
     }
 }
@@ -91,7 +115,7 @@ extension CategoriesViewController: UICollectionViewDelegateFlowLayout {
 
         CGSize(
             width: collectionView.bounds.width,
-            height: 300
+            height: 360
         )
     }
 }

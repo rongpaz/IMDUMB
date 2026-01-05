@@ -121,7 +121,10 @@ final class MovieRepositoryImpl: MovieRepository {
             }
             
             // Map to domain entity
-            let imagePaths = (imagesDTO?.backdrops.prefix(5).map { $0.filePath }) ?? []
+            let backdrops = imagesDTO?.backdrops.map { $0.filePath } ?? []
+            let posters = imagesDTO?.posters.map { $0.filePath } ?? []
+
+            let imagePaths = Array((backdrops + posters).prefix(10))
             let cast = (creditsDTO?.cast.prefix(10).map { $0.toDomain() }) ?? []
             
             let movieDetail = MovieDetail(

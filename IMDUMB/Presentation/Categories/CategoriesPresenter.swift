@@ -24,14 +24,18 @@ final class CategoriesPresenter {
 
     func onViewDidLoad() {
         useCase.execute { [weak self] result in
-            DispatchQueue.main.async {
-                switch result {
-                case .success(let categories):
-                    self?.view?.showCategories(categories)
-                case .failure(let error):
-                    self?.view?.showError(error.localizedDescription)
+            switch result {
+            case .success(let categories):
+                print("CATEGORIES FROM API:")
+                categories.forEach {
+                    print($0.title, "→", $0.movies.count)
                 }
+                self?.view?.showCategories(categories)
+
+            case .failure(let error):
+                self?.view?.showError(error.localizedDescription)
             }
         }
     }
+
 }

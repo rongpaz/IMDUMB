@@ -28,7 +28,7 @@ struct AppConfiguration {
         var tmdbAPIKey: String {
             // TODO: Replace with your TMDB API Key
             // Get it from: https://www.themoviedb.org/settings/api
-            return "YOUR_TMDB_API_KEY_HERE"
+            return "5b11a0180e99dc5fd121b04486a0814c"
         }
     }
     
@@ -48,5 +48,21 @@ struct AppConfiguration {
     
     static var apiKey: String {
         return current.tmdbAPIKey
+    }
+}
+
+extension AppConfiguration {
+
+    enum DataSource {
+        case mock
+        case remote
+    }
+
+    static var dataSource: DataSource {
+        #if DEBUG
+        return .remote
+        #else
+        return .remote
+        #endif
     }
 }
