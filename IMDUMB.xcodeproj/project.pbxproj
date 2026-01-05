@@ -7,11 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		84898EBD2F09FBCF00AF6767 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EBC2F09FBCF00AF6767 /* Alamofire */; };
-		84898EBF2F09FBCF00AF6767 /* AlamofireDynamic in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */; };
-		84898EC22F09FDB300AF6767 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EC12F09FDB300AF6767 /* FirebaseCore */; };
-		84898EC42F09FDB300AF6767 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */; };
+		848AAC492F0B5146005DA8DB /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 848AAC482F0B5146005DA8DB /* Alamofire */; };
+		848AAC4F2F0B59F7005DA8DB /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = 848AAC4E2F0B59F7005DA8DB /* FirebaseRemoteConfig */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		848AAC512F0B5A3A005DA8DB /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		84898EA32F09F8F000AF6767 /* IMDUMB.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IMDUMB.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -43,10 +54,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				84898EBD2F09FBCF00AF6767 /* Alamofire in Frameworks */,
-				84898EC22F09FDB300AF6767 /* FirebaseCore in Frameworks */,
-				84898EBF2F09FBCF00AF6767 /* AlamofireDynamic in Frameworks */,
-				84898EC42F09FDB300AF6767 /* FirebaseRemoteConfig in Frameworks */,
+				848AAC4F2F0B59F7005DA8DB /* FirebaseRemoteConfig in Frameworks */,
+				848AAC492F0B5146005DA8DB /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -57,6 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				84898EF02F0A003F00AF6767 /* IMDUMB */,
+				848AAC4D2F0B59F7005DA8DB /* Frameworks */,
 				84898EA42F09F8F000AF6767 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -69,6 +79,13 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		848AAC4D2F0B59F7005DA8DB /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -79,6 +96,7 @@
 				84898E9F2F09F8F000AF6767 /* Sources */,
 				84898EA02F09F8F000AF6767 /* Frameworks */,
 				84898EA12F09F8F000AF6767 /* Resources */,
+				848AAC512F0B5A3A005DA8DB /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -89,10 +107,8 @@
 			);
 			name = IMDUMB;
 			packageProductDependencies = (
-				84898EBC2F09FBCF00AF6767 /* Alamofire */,
-				84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */,
-				84898EC12F09FDB300AF6767 /* FirebaseCore */,
-				84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */,
+				848AAC482F0B5146005DA8DB /* Alamofire */,
+				848AAC4E2F0B59F7005DA8DB /* FirebaseRemoteConfig */,
 			);
 			productName = IMDUMB;
 			productReference = 84898EA32F09F8F000AF6767 /* IMDUMB.app */;
@@ -123,8 +139,8 @@
 			mainGroup = 84898E9A2F09F8EF00AF6767;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */,
-				84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				848AAC472F0B5146005DA8DB /* XCRemoteSwiftPackageReference "Alamofire" */,
+				848AAC4C2F0B56FD005DA8DB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 84898EA42F09F8F000AF6767 /* Products */;
@@ -366,15 +382,15 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+		848AAC472F0B5146005DA8DB /* XCRemoteSwiftPackageReference "Alamofire" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			repositoryURL = "https://github.com/Alamofire/Alamofire";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 5.11.0;
 			};
 		};
-		84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+		848AAC4C2F0B56FD005DA8DB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
 			requirement = {
@@ -385,24 +401,14 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		84898EBC2F09FBCF00AF6767 /* Alamofire */ = {
+		848AAC482F0B5146005DA8DB /* Alamofire */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			package = 848AAC472F0B5146005DA8DB /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
 		};
-		84898EBE2F09FBCF00AF6767 /* AlamofireDynamic */ = {
+		848AAC4E2F0B59F7005DA8DB /* FirebaseRemoteConfig */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 84898EBB2F09FBCF00AF6767 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = AlamofireDynamic;
-		};
-		84898EC12F09FDB300AF6767 /* FirebaseCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseCore;
-		};
-		84898EC32F09FDB300AF6767 /* FirebaseRemoteConfig */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 84898EC02F09FDB300AF6767 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 848AAC4C2F0B56FD005DA8DB /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseRemoteConfig;
 		};
 /* End XCSwiftPackageProductDependency section */

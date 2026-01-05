@@ -5,6 +5,8 @@
 //  Created by Ronald Paz Aguilar on 3/01/26.
 //
 
+import UIKit
+
 protocol SplashView: AnyObject {
     func showLoading()
     func hideLoading()
@@ -37,5 +39,6 @@ final class SplashPresenter {
                 }
             }
         }
+       
     }
 }
